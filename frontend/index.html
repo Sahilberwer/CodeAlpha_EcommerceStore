@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopNow — E-Commerce Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">Shop<span>Now</span></div>
+    <div class="nav-search">
+      <input type="text" id="searchInput" placeholder="Search products..." />
+      <button onclick="searchProducts()">🔍</button>
+    </div>
+    <div class="nav-actions">
+      <select id="categoryFilter" onchange="filterByCategory()">
+        <option value="all">All Categories</option>
+        <option value="electronics">Electronics</option>
+        <option value="clothing">Clothing</option>
+        <option value="books">Books</option>
+        <option value="home">Home</option>
+        <option value="sports">Sports</option>
+      </select>
+      <button class="cart-btn" onclick="showPage('cart')">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <div id="authButtons">
+        <button class="btn-outline" onclick="showPage('login')">Login</button>
+        <button class="btn-primary" onclick="showPage('register')">Register</button>
+      </div>
+      <div id="userMenu" style="display:none">
+        <span id="userName"></span>
+        <button class="btn-outline" onclick="showPage('orders')">My Orders</button>
+        <button class="btn-danger" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Pages -->
+  <div id="homePage" class="page active">
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Discover <span>Amazing</span> Products</h1>
+        <p>Shop the best deals on electronics, fashion, books and more</p>
+        <button class="btn-primary large" onclick="document.getElementById('productsGrid').scrollIntoView({behavior:'smooth'})">Shop Now →</button>
+      </div>
+    </div>
+    <section class="products-section">
+      <div class="section-header">
+        <h2>All Products</h2>
+        <select id="sortFilter" onchange="sortProducts()">
+          <option value="newest">Newest</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+      <div id="productsGrid" class="products-grid"></div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+  </div>
+
+  <!-- Product Detail Page -->
+  <div id="productPage" class="page">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <div id="productDetail"></div>
+  </div>
+
+  <!-- Cart Page -->
+  <div id="cartPage" class="page">
+    <h2 class="page-title">Your Cart</h2>
+    <div id="cartItems"></div>
+    <div id="cartSummary"></div>
+  </div>
+
+  <!-- Checkout Page -->
+  <div id="checkoutPage" class="page">
+    <h2 class="page-title">Checkout</h2>
+    <div class="checkout-grid">
+      <div class="checkout-form">
+        <h3>Shipping Address</h3>
+        <input type="text" id="shipName" placeholder="Full Name" />
+        <input type="text" id="shipStreet" placeholder="Street Address" />
+        <input type="text" id="shipCity" placeholder="City" />
+        <input type="text" id="shipState" placeholder="State" />
+        <input type="text" id="shipPincode" placeholder="PIN Code" />
+        <input type="text" id="shipPhone" placeholder="Phone Number" />
+        <h3>Payment</h3>
+        <select id="paymentMethod">
+          <option value="COD">Cash on Delivery</option>
+          <option value="Online">Online Payment</option>
+        </select>
+        <button class="btn-primary large" onclick="placeOrder()">Place Order</button>
+      </div>
+      <div id="checkoutSummary" class="checkout-summary"></div>
+    </div>
+  </div>
+
+  <!-- Orders Page -->
+  <div id="ordersPage" class="page">
+    <h2 class="page-title">My Orders</h2>
+    <div id="ordersList"></div>
+  </div>
+
+  <!-- Login Page -->
+  <div id="loginPage" class="page">
+    <div class="auth-card">
+      <h2>Welcome Back</h2>
+      <input type="email" id="loginEmail" placeholder="Email" />
+      <input type="password" id="loginPassword" placeholder="Password" />
+      <button class="btn-primary large" onclick="login()">Login</button>
+      <p>Don't have an account? <a href="#" onclick="showPage('register')">Register</a></p>
+      <div id="loginError" class="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- Register Page -->
+  <div id="registerPage" class="page">
+    <div class="auth-card">
+      <h2>Create Account</h2>
+      <input type="text" id="regName" placeholder="Full Name" />
+      <input type="email" id="regEmail" placeholder="Email" />
+      <input type="password" id="regPassword" placeholder="Password (min 6 chars)" />
+      <button class="btn-primary large" onclick="register()">Register</button>
+      <p>Already have an account? <a href="#" onclick="showPage('login')">Login</a></p>
+      <div id="regError" class="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <footer class="footer">
+    <p>© 2024 ShopNow — Built for CodeAlpha Full Stack Internship | Task 1</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
